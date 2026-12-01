@@ -1,0 +1,8 @@
+RFM:
+  min_purchase: 3
+  overdue_cycle_multiplier: 1.5
+  n_score_bins: 5
+
+Group_Keys:
+  - pharmacy_id
+  - franchise

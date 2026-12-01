@@ -1,0 +1,6 @@
+pandas
+numpy
+PyYAML
+pydantic-settings
+clickhouse-connect
+sqlalchemy
