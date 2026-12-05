@@ -14,10 +14,6 @@ The project extracts pharmacy sales data, calculates customer-level purchasing b
 - [Configuration](#configuration)
 - [Running the Project](#running-the-project)
 - [RFM Methodology](#rfm-methodology)
-- [ClickHouse Output](#clickhouse-output)
-- [Development and Testing](#development-and-testing)
-- [Troubleshooting](#troubleshooting)
-
 ## Overview
 
 The pipeline performs the following operations:
@@ -341,4 +337,17 @@ The pipeline combines the R, F, and M scores to generate:
 - RFM code.
 - Final business segment.
 
-Segment definitions are maintained in the segmentation logic in `calculations/rfm.py`.
+### 7. RFM Customer Segments
+
+After calculating the R, F, and M scores, each pharmacy is assigned to one of eight business segments based on predefined conditions.
+
+| Segment | Conditions | Description |
+| --- | --- | --- |
+| Champions | R ≥ 4, F ≥ 4, M ≥ 4 | Pharmacies with recent purchases, high purchase frequency, and high monetary value. |
+| Loyal | R ≥ 3, F ≥ 4 | Pharmacies that purchase frequently and demonstrate consistent purchasing behavior. |
+| Potential Loyalists | R ≥ 4, F ≥ 2 | Recently active pharmacies with potential to become loyal customers. |
+| At Risk | R ≤ 2, F ≥ 3 | Previously frequent purchasers who have not purchased recently and may be at risk of becoming inactive. |
+| Lost | R = 1 | Pharmacies with the lowest recency score, indicating very long periods without purchasing. |
+| Hibernating | R ≤ 2, F ≤ 2 | Inactive pharmacies with low purchase frequency and poor recent engagement. |
+| Big Spenders | M ≥ 4, R ≥ 3 | Pharmacies with high monetary value that have maintained relatively recent purchasing activity. |
+| New / Developing | R ≥ 4, F ≤ 2 | Recently active pharmacies with relatively low purchase frequency. |
