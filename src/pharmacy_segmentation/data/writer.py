@@ -25,6 +25,7 @@ def save_rfm(
 
     total_inserted = 0
 
+    client.command(f"TRUNCATE TABLE `{database}`.`{table_name}`")    
     for start in range(0, len(data), batch_size):
         batch = list(
             data.iloc[start:start + batch_size]

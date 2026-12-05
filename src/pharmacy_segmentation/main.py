@@ -38,3 +38,4 @@ if __name__ == "__main__":
 
     print("\nSegment distribution:")
     print(result["segment"].value_counts())
+    print("\nSnapshot date: ", get_snapshot_date())
